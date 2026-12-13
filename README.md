@@ -12,6 +12,8 @@
 |---|---|---|
 | Machine Learning Algorithms & Experiments | Python/NumPyによるε-greedy多腕バンディット、9条件×各5,000試行の予算・破産リスク評価、数式解説 | [ml-algorithms](https://github.com/Wooden243/ml-algorithms) |
 | ChatBot — Full-Stack Web Application | Next.js・TypeScript・FastAPI・SQLite・OpenAI APIの連携、会話管理、履歴永続化、API/E2Eテスト | [chatbot](https://github.com/Wooden243/chatbot) |
+| 言葉で最大化しろ！ | 300次元の単語ベクトルで遊ぶ日本語ゲーム | [word-vector-game](https://github.com/Wooden243/word-vector-game) |
+| Rondomer | 例文で学び、意味から探せる英単語帳 | [rondomer](https://github.com/Wooden243/rondomer) |
 
 各作品の詳細ページには**問題設定→処理構成→実装・検証→結果と制約**に加え、実験条件やシステム構成のハイライト、一次資料・ソースコードへのリンクを掲載しています。誇張を避けるため、シミュレーション結果は特定の実験条件での観察として扱い、AI APIの実通信や公開サービスの運用実績は主張しません。
 

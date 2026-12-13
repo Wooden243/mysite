@@ -5,7 +5,7 @@
 > **出力:** Profileオブジェクト。
 > **設計意図:** デモ値であり事実の経歴ではない。
 
-> **SHA-256:** `cb94c54b80327e671db5c213f19550d7ab33091d4d6088a4997c49d3441304d6`（現行ソースとの整合性確認用）
+> **SHA-256:** `92a6d3c2b6f6837c22dfc30192840b80d814e9d7e928885126194c0d83ed432c`（現行ソースとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -17,7 +17,7 @@
   "location": "",
   "availability": "公開コード・数値実験・技術資料",
   "introduction": "機械学習アルゴリズムの実装・数値実験と、Webアプリケーションの設計・開発に取り組んでいます。コード、評価方法、実装上の制約を成果物とともに記録しています。",
-  "about": "公開している主な成果物は、ε-greedyによる多腕バンディットの計算実験と、Next.js・FastAPI・SQLite・OpenAI APIを接続したチャットアプリです。実装した内容と未検証の範囲を区別し、再現性と保守性を重視しています。",
+  "about": "多腕バンディットの数値実験、単語ベクトルを使ったゲーム、英単語帳、チャットアプリを公開しています。各作品で、設計の理由と実際に検証した範囲を紹介します。",
   "email": "",
   "github": "https://github.com/Wooden243",
   "linkedin": "",
@@ -28,7 +28,10 @@
         "Python",
         "NumPy",
         "ε-greedy",
-        "Monte Carlo simulation"
+        "Monte Carlo simulation",
+        "fastText",
+        "MiniLM",
+        "ONNX Runtime"
       ]
     },
     {
@@ -38,7 +41,8 @@
         "SQLAlchemy",
         "SQLite",
         "REST API",
-        "Pydantic"
+        "Pydantic",
+        "Flask"
       ]
     },
     {
@@ -49,7 +53,8 @@
         "TypeScript",
         "pytest",
         "Playwright",
-        "Git"
+        "Git",
+        "JavaScript"
       ]
     }
   ],
@@ -65,6 +70,18 @@
       "position": "ChatBot Web Application",
       "organization": "フルスタックWebアプリ開発",
       "description": "会話管理・SQLiteによる永続化・OpenAI API連携・例外処理・APIとブラウザーの自動テストを実装。"
+    },
+    {
+      "period": "2026",
+      "position": "言葉で最大化しろ！",
+      "organization": "大学の授業課題 · Natural Language Processing",
+      "description": "お題に二語を加え、三語のベクトルが原点と作る四面体の体積を競うゲーム。得点の差を3Dで可視化しました。"
+    },
+    {
+      "period": "2026",
+      "position": "Rondomer",
+      "organization": "大学の授業課題 · Web Application",
+      "description": "英文の中で単語の意味を考え、訳を見て自己採点。文字列検索と多言語MiniLMを組み合わせ、言い換えからも復習したい語を探せます。"
     }
   ],
   "education": "",

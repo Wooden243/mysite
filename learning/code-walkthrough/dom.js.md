@@ -5,7 +5,7 @@
 > **出力:** DOMノード。
 > **設計意図:** 文字の安全性（textContent）を一元管理。
 
-> **SHA-256:** `e88709ead7bdd7f81d198bdeca243c37aab349f627ca1f0e7fdbf5546cbc84f0`（現行ソースとの整合性確認用）
+> **SHA-256:** `91586c7a27007a4757e1d4183dd4fa1f411ed5a6b3221cc5c7c49b4b303fc2a6`（現行ソースとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -33,7 +33,7 @@ export function renderTags(tags, limit = 4) {
 }
 
 export function visualForProject(project) {
-  const theme = ['bandit', 'chatbot'].includes(project.visual) ? project.visual : 'generic';
+  const theme = ['bandit', 'chatbot', 'vectors', 'rondomer'].includes(project.visual) ? project.visual : 'generic';
   const wrapper = node('div', {className: `project-art art-${theme}`, attrs: {'aria-hidden': 'true'}});
   const window = node('div', {className: 'art-window'});
   const top = node('div', {className: 'art-top'}, [node('span'), node('span'), node('span')]);
@@ -51,6 +51,14 @@ export function visualForProject(project) {
       node('span', {text: 'FastAPI → OpenAI API'}),
       node('span', {text: 'SQLAlchemy → SQLite'})
     ]));
+  } else if (theme === 'vectors' || theme === 'rondomer') {
+    const game = theme === 'vectors';
+    content.append(
+      node('div', {className: 'art-kicker', text: game ? 'FASTTEXT / 300D → 3D' : 'VOCABULARY / SEMANTIC SEARCH'}),
+      node('div', {className: 'art-main-number', text: game ? '0.1586' : 'client'}),
+      node('div', {className: 'art-search', text: game ? '猫 × 契約 × 銀河' : 'お客さん → 顧客'}),
+      node('div', {className: 'art-foot', text: game ? 'Tetrahedron volume · max 1/6' : 'MiniLM · EN / JA'})
+    );
   } else {
     content.append(node('div', {className: 'art-kicker', text: 'SOFTWARE PROJECT'}));
     content.append(node('div', {className: 'art-main-number', text: project.title}));

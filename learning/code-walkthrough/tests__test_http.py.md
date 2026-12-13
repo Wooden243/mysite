@@ -5,7 +5,7 @@
 > **出力:** HTTPステータス / 本文 / Content-Type。
 > **設計意図:** 実際のHTTP配信を検証。
 
-> **SHA-256:** `fa9e2a78f6af4d19897179412bdb655f83fdb3f9c1fb606cdb91ce51d8103763`（現行ソースとの整合性確認用）
+> **SHA-256:** `c46aa12d6ef151a25521cefffa4ae23ed294eb7a8863d02a4a73351870d3b61f`（現行ソースとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -63,7 +63,7 @@ class StaticSiteHTTPTests(unittest.TestCase):
         self.assertEqual(status,200)
         self.assertIn('application/json',headers['Content-Type'])
         data=json.loads(body)
-        self.assertEqual(len(data),2)
+        self.assertEqual(len(data),4)
         self.assertTrue(any(p['slug']=='ml-algorithms' for p in data))
 
     def test_profile_json(self):

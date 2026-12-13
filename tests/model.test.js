@@ -8,7 +8,7 @@ const path = fileURLToPath(new URL('../data/projects.json', import.meta.url));
 const data = JSON.parse(readFileSync(path, 'utf8'));
 
 test('JSON is an array of valid projects', () => {
-  assert.equal(data.length, 2);
+  assert.equal(data.length, 4);
   for (const project of data) assert.equal(isValidProject(project), true);
 });
 test('each slug and ID is unique', () => {
@@ -55,7 +55,7 @@ test('valid date formats safely', () => {
 });
 
 test('featured projects link to verified GitHub source repositories', () => {
-  assert.deepEqual(new Set(data.map(p => p.slug)), new Set(['ml-algorithms', 'chatbot']));
+  assert.deepEqual(new Set(data.map(p => p.slug)), new Set(['ml-algorithms', 'chatbot', 'word-vector-game', 'rondomer']));
   assert.ok(data.every(p => p.featured && p.source.startsWith('https://github.com/Wooden243/')));
   assert.ok(data.every(p => !p.demo));
 });

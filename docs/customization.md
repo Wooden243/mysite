@@ -1,6 +1,6 @@
 # 成果物の追加・編集ガイド
 
-公開データの正本は`data/projects.json`です。現在は`ml-algorithms`と`chatbot`の2件が登録されています。
+公開データの正本は`data/projects.json`です。現在は`ml-algorithms`、`chatbot`、`word-vector-game`、`rondomer`の4件が登録されています。
 
 ## 作品の追加
 
@@ -17,7 +17,7 @@
 | `highlights` | `[{ "value": "9", "label": "実験条件" }]` など、裏付け可能な主要指標 |
 | `workflow` | `[{ "title": "設計", "detail": "..." }]` など、工程・処理構成 |
 | `resources` | `[{ "label": "実験CSV", "url": "https://..." }]` など、一次資料 |
-| `visual` | `bandit`、`chatbot`、未定義値は汎用デザイン |
+| `visual` | `bandit`、`chatbot`、`vectors`、`rondomer`、未定義値は汎用デザイン |
 
 `highlights`、`workflow`、`resources`が省略された場合も、共通詳細ページは他の項目を表示します。外部リンクはHTTPSで指定し、各詳細ページの内容を確認してください。
 

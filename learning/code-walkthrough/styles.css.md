@@ -5,7 +5,7 @@
 > **出力:** 色・レイアウト・モバイル表示。
 > **設計意図:** media queryとCSS変数で統一。
 
-> **SHA-256:** `e7e02cb4ee807c33f21efd948e1dbaf1a73d25d60608ee0553a4de08b48f32f9`（現行ソースとの整合性確認用）
+> **SHA-256:** `74eb1d5f79086bdc8fe2e8a3a1dc4b9943ab712c1d1d6419c3fdca2c22d45aac`（現行ソースとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -296,8 +296,17 @@ p { color: var(--ink-soft); }
 .art-bandit .art-code { font-size: 13px; font-weight: 800; color: #275f55; }
 .art-chatbot .art-list span { background: #e9edf8; color: #4a6285; }
 .project-grid, .project-listing .project-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+@media (max-width: 700px) {
+  .project-grid, .project-listing .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.art-vectors { background: linear-gradient(135deg, #e8def5, #c7c7e7); }
+.art-vectors .art-search { background: #eeeafa; color: #504378; }
+.art-rondomer { background: linear-gradient(135deg, #fae9cd, #ead1bb); }
+.art-rondomer .art-window { transform: rotate(3deg); }
+.art-rondomer .art-search { background: #f8eddf; color: #804728; }
+.art-vectors .art-search, .art-rondomer .art-search { font-size: 13px; font-weight: 700; }
 .art-generic .art-main-number { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
 
 /* Structured case-study presentation. */

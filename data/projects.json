@@ -148,5 +148,148 @@
         "url": "https://github.com/Wooden243/chatbot/tree/main/frontend/src"
       }
     ]
+  },
+  {
+    "id": 3,
+    "slug": "word-vector-game",
+    "title": "言葉で最大化しろ！",
+    "subtitle": "300次元の単語ベクトルで遊ぶ日本語ゲーム",
+    "summary": "お題に二語を加え、三語のベクトルが原点と作る四面体の体積を競うゲーム。得点の差を3Dで可視化しました。",
+    "content": "大学の授業で制作。お題が「猫」なら、「犬・鳥」と「契約・銀河」のどちらが高得点になるか。単語の組み合わせを変えながら、ベクトルの向きと得点の関係を試せます。",
+    "challenge": "300次元で計算した得点の根拠を、三語の角度や体積を保ったまま画面で見せるにはどうすればよいか。",
+    "approach": "fastTextの日本語ベクトルを単位長にそろえ、修正グラム・シュミット法で三語が張る空間の正規直交基底を構成。各語をこの基底で表し、四面体の体積を求めました。",
+    "outcome": "「猫・犬・鳥」は0.1133、「猫・契約・銀河」は0.1586。お題「猫」で漢字語から無作為に二語を選んだ300組の中央値も0.1602と、上限の約96%でした。この条件では高得点同士の差が小さく、得点の見せ方に改善の余地があります。",
+    "stack": [
+      "Python",
+      "fastText",
+      "JavaScript",
+      "SQLite",
+      "線形代数"
+    ],
+    "category": "Natural Language Processing",
+    "year": 2026,
+    "date": "2026-12-13",
+    "featured": true,
+    "source": "https://github.com/Wooden243/word-vector-game",
+    "demo": "",
+    "visual": "vectors",
+    "highlights": [
+      {
+        "value": "60,000",
+        "label": "収録語数"
+      },
+      {
+        "value": "300",
+        "label": "単語ベクトルの次元数"
+      },
+      {
+        "value": "1/6",
+        "label": "体積の理論上限"
+      }
+    ],
+    "workflow": [
+      {
+        "title": "単語を照合",
+        "detail": "表記をNFKCで正規化し、SQLiteから読み込んだ語彙と照合します。"
+      },
+      {
+        "title": "立体を描画",
+        "detail": "三語と原点を3Dで表示。直交時の最大値や同一平面上での体積ゼロなどを単体テストで検証しました。"
+      },
+      {
+        "title": "得点分布を確認",
+        "detail": "乱数シードを42に固定し、「猫」「海」「学校」の各300組で得点の差を比較しました。"
+      }
+    ],
+    "resources": [
+      {
+        "label": "座標変換と体積",
+        "url": "https://github.com/Wooden243/word-vector-game/blob/main/geometry.py"
+      },
+      {
+        "label": "単体テスト",
+        "url": "https://github.com/Wooden243/word-vector-game/blob/main/test_game.py"
+      },
+      {
+        "label": "実験条件",
+        "url": "https://github.com/Wooden243/word-vector-game/blob/main/experiment.py"
+      },
+      {
+        "label": "得点の集計結果",
+        "url": "https://github.com/Wooden243/word-vector-game/blob/main/results.txt"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "rondomer",
+    "title": "Rondomer",
+    "subtitle": "例文で学び、意味から探せる英単語帳",
+    "summary": "英文の中で単語の意味を考え、訳を見て自己採点。文字列検索と多言語MiniLMを組み合わせ、言い換えからも復習したい語を探せます。",
+    "content": "大学の授業で制作した一人用の英語学習アプリです。複数のリストで同じ単語の成績を共有し、途中の問題はリストごとに保存。気になる例文はブックマークして、周回の成績に影響を与えずに復習できます。",
+    "challenge": "「顧客」と登録した語を「お客さん」としか思い出せない場合でも、学習した単語や例文を見つけられるようにしたい。",
+    "approach": "完全一致、部分一致を優先し、多言語MiniLMの文ベクトルで候補を補います。ONNX RuntimeでCPU推論を行い、計算済みのベクトルは再利用します。",
+    "outcome": "試験対策のデモ30語で「顧客」「お客さん」「customer」を検索すると、いずれも先頭は client でした。確認範囲はこの3例で、語彙全体の検索精度は未評価です。",
+    "stack": [
+      "Flask",
+      "SQLite",
+      "MiniLM",
+      "ONNX Runtime",
+      "Python",
+      "JavaScript"
+    ],
+    "category": "Web Application",
+    "year": 2026,
+    "date": "2026-12-13",
+    "featured": true,
+    "source": "https://github.com/Wooden243/rondomer",
+    "demo": "",
+    "visual": "rondomer",
+    "highlights": [
+      {
+        "value": "30語",
+        "label": "検索確認用の語彙"
+      },
+      {
+        "value": "日・英",
+        "label": "検索に使える言語"
+      },
+      {
+        "value": "CPU",
+        "label": "文ベクトルの推論環境"
+      }
+    ],
+    "workflow": [
+      {
+        "title": "例文を選ぶ",
+        "detail": "Tatoebaから例文を取得し、通信に失敗した場合は保存済みの例文を使います。"
+      },
+      {
+        "title": "採点と記録",
+        "detail": "参考訳を見て自己採点し、SQLiteに記録。通常版と発表デモは別のデータベースで管理します。"
+      },
+      {
+        "title": "復習する",
+        "detail": "保存した単語や例文から、文字列の一致と意味の近さに基づいて各5件まで表示します。"
+      }
+    ],
+    "resources": [
+      {
+        "label": "学習履歴と出題処理",
+        "url": "https://github.com/Wooden243/rondomer/blob/main/app.py"
+      },
+      {
+        "label": "例文取得と翻訳",
+        "url": "https://github.com/Wooden243/rondomer/blob/main/services.py"
+      },
+      {
+        "label": "意味検索",
+        "url": "https://github.com/Wooden243/rondomer/blob/main/saved_search.py"
+      },
+      {
+        "label": "検索の再現スクリプト",
+        "url": "https://github.com/Wooden243/rondomer/blob/main/verify_search.py"
+      }
+    ]
   }
 ]

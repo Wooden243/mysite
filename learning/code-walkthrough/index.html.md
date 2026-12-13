@@ -5,7 +5,7 @@
 > **出力:** トップページDOM。
 > **設計意図:** JSONが入る箱と共通ナビ。
 
-> **SHA-256:** `83e825b9bf2164dd17971669b4fc865af3b19b569ea46418ac3a4ba6d660ef34`（現行ソースとの整合性確認用）
+> **SHA-256:** `be61fb4d0eafece4816bd217ab7b0cf850008aa88f6fa1a197ae354b2e08bc9f`（現行ソースとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -51,7 +51,7 @@
 <div class="device-rows"><div class="device-row"></div><div class="device-row"></div><div class="device-row"></div></div>
 <div class="device-postit">ε-greedy<br>FastAPI<br>SQLite</div></div></div></div>
 <div class="stats-row" aria-label="成果物の概要">
-<div class="stat-item"><div class="stat-number">02.</div><div class="stat-label">公開プロジェクト</div></div>
+<div class="stat-item"><div class="stat-number" data-project-count>04.</div><div class="stat-label">公開プロジェクト</div></div>
 <div class="stat-item"><div class="stat-number">ML.</div><div class="stat-label">数値実験とアルゴリズム</div></div>
 <div class="stat-item"><div class="stat-number">SWE.</div><div class="stat-label">Webアプリケーション開発</div></div>
 </div></div></section>
