@@ -18,7 +18,7 @@ async function renderHome() {
 
     const count = document.querySelector("[data-project-count]");
     if (count) count.textContent = String(projects.length).padStart(2, "0") + ".";
-    const featured = normalizeProjects(projects).filter(project => project.featured).slice(0, 4);
+    const featured = normalizeProjects(projects).filter(project => project.featured);
     if (!featured.length) {
       list.replaceChildren(node('p', {className: 'muted-text', text: 'Projects will appear here when they are added to data/projects.json.'}));
       return;

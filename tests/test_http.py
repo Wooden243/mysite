@@ -42,7 +42,7 @@ class StaticSiteHTTPTests(unittest.TestCase):
 
     def test_pages_and_guide_are_accessible(self):
         for path in ['/projects/index.html','/projects/detail.html?slug=ml-algorithms',
-                     '/resume/index.html','/guide.html']:
+                     '/projects/detail.html?slug=framecheck', '/resume/index.html','/guide.html']:
             with self.subTest(path=path):
                 self.assertEqual(self.get(path)[0],200)
 
@@ -51,7 +51,8 @@ class StaticSiteHTTPTests(unittest.TestCase):
         self.assertEqual(status,200)
         self.assertIn('application/json',headers['Content-Type'])
         data=json.loads(body)
-        self.assertEqual(len(data),4)
+        self.assertEqual(len(data),5)
+        self.assertTrue(any(p['slug']=='framecheck' for p in data))
         self.assertTrue(any(p['slug']=='ml-algorithms' for p in data))
 
     def test_profile_json(self):

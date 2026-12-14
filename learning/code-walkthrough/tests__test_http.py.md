@@ -5,7 +5,7 @@
 > **出力:** HTTPステータス / 本文 / Content-Type。
 > **設計意図:** 実際のHTTP配信を検証。
 
-> **SHA-256:** `c46aa12d6ef151a25521cefffa4ae23ed294eb7a8863d02a4a73351870d3b61f`（現行ソースとの整合性確認用）
+> **SHA-256:** `8acb9e9f3d6d97cd7b4956bac7d3f0d7c38702eeddb925838e866c361b97fa86`（現行ソースとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -54,7 +54,7 @@ class StaticSiteHTTPTests(unittest.TestCase):
 
     def test_pages_and_guide_are_accessible(self):
         for path in ['/projects/index.html','/projects/detail.html?slug=ml-algorithms',
-                     '/resume/index.html','/guide.html']:
+                     '/projects/detail.html?slug=framecheck', '/resume/index.html','/guide.html']:
             with self.subTest(path=path):
                 self.assertEqual(self.get(path)[0],200)
 
@@ -63,7 +63,8 @@ class StaticSiteHTTPTests(unittest.TestCase):
         self.assertEqual(status,200)
         self.assertIn('application/json',headers['Content-Type'])
         data=json.loads(body)
-        self.assertEqual(len(data),4)
+        self.assertEqual(len(data),5)
+        self.assertTrue(any(p['slug']=='framecheck' for p in data))
         self.assertTrue(any(p['slug']=='ml-algorithms' for p in data))
 
     def test_profile_json(self):

@@ -5,7 +5,7 @@
 > **出力:** Project配列。
 > **設計意図:** 同じデータから一覧と個別ページを生成。
 
-> **SHA-256:** `90eca53fcc106e2b3c7ac0fed37669b95b15acbbf7c4f4fbbd348714835f6805`（現行ソースとの整合性確認用）
+> **SHA-256:** `58efb6abd0d96134f89332d0930d21d96f2e17d31a1f3d6dc443ad4051a9ee1d`（現行ソースとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -301,6 +301,81 @@
       {
         "label": "検索の再現スクリプト",
         "url": "https://github.com/Wooden243/rondomer/blob/main/verify_search.py"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "framecheck",
+    "title": "FrameCheck — C Systems Programming & Binary Validation",
+    "subtitle": "C言語による長さ付きバイナリの検査・境界条件の実装演習",
+    "summary": "C11・Linuxで分割コンパイル、バイト集計、2バイトの長さ復元、境界検査、ファイル読み取りを学習。実装演習と再現可能な参考CLIを整理。",
+    "content": "長さ付きバイナリ形式を題材とするシステムプログラミングの実装演習。分割コンパイル、配列とポインタ、size_tによる有効長管理、ビッグエンディアンの復元、出力引数、fread・ferror・feofを扱った。公開コードは講義例に基づきAIで再構成した参考CLIであり、本人のWSL上の原本は未収録。",
+    "challenge": "外部データの宣言長を信用せず、読み取り可能な範囲、本文の容量、実際の読み取り量を区別する。異常入力を成功と誤報せず、取得したファイル資源を解放する。",
+    "approach": "演習で指定範囲内の255の集計、有効長のテスト、上限600バイトのヘッダー判定などを実装・修正。参考CLIは先頭2バイトの宣言長（0〜1024）を復元し、本文不足・余り・I/O失敗を分類する。成功時のみ本文長と0バイト数を表示する。",
+    "outcome": "学習記録上、バイト集計・有効長テスト・長さ判定のコード検証を確認。上限600の判定は講師側で全65,536通りの宣言長を検査。公開参考CLIは別途GCCで12条件を再検証し、stdout・stderr・終了値が一致。本文読み取り演習の本人実測・独力習得は未確認。TCP・TLS・wolfSSL APIは対象外。",
+    "stack": [
+      "C11",
+      "Linux",
+      "GCC",
+      "Binary I/O",
+      "Boundary Testing"
+    ],
+    "category": "Systems Programming",
+    "year": 2026,
+    "date": "2026-12-14",
+    "featured": true,
+    "source": "https://github.com/Wooden243/mysite/tree/main/examples/framecheck",
+    "demo": "",
+    "visual": "generic",
+    "highlights": [
+      {
+        "value": "2 B",
+        "label": "参考CLIのヘッダー長"
+      },
+      {
+        "value": "65,536",
+        "label": "宣言長の講師側検査（演習）"
+      },
+      {
+        "value": "12/12",
+        "label": "公開参考CLIの再検証"
+      }
+    ],
+    "workflow": [
+      {
+        "title": "バイト列と有効長",
+        "detail": "配列、ポインタ、size_tを使い、指定した範囲だけを集計。NULで処理を打ち切らない。"
+      },
+      {
+        "title": "ヘッダーの復元・検査",
+        "detail": "先頭2バイトの存在を確認し、シフトとORで長さを復元。上限・容量を検査する。"
+      },
+      {
+        "title": "ファイルの読み取り",
+        "detail": "参考CLIではfreadの戻り値とferror・feofで本文不足や余分なデータを区別し、成否にかかわらずfcloseする。"
+      },
+      {
+        "title": "検証と実装範囲",
+        "detail": "演習の講師側検証記録と、公開参考CLIの12ケースの再実行を区別。AI支援範囲と未検証事項を記載。"
+      }
+    ],
+    "resources": [
+      {
+        "label": "成果物の構成・演習範囲",
+        "url": "https://github.com/Wooden243/mysite/blob/main/examples/framecheck/README.md"
+      },
+      {
+        "label": "参考CLIのコード（AI再構成）",
+        "url": "https://github.com/Wooden243/mysite/blob/main/examples/framecheck/framecheck.c"
+      },
+      {
+        "label": "再現テスト",
+        "url": "https://github.com/Wooden243/mysite/blob/main/examples/framecheck/verify.py"
+      },
+      {
+        "label": "検証結果と制約",
+        "url": "https://github.com/Wooden243/mysite/blob/main/examples/framecheck/VERIFICATION.md"
       }
     ]
   }

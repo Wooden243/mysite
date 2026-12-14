@@ -5,7 +5,7 @@
 > **出力:** featuredのプロジェクトカード。
 > **設計意図:** Promise.allで独立したデータを並行取得。
 
-> **SHA-256:** `0214f30a4e791539279669e8987d4f384674f6343250c5e463bd5df946d4c226`（ZIPに入れた元ファイルとの整合性確認用）
+> **SHA-256:** `937e24113b389240fa480ec80a1fe7417a44f1900ce9e6bf64fe7b9d22664b0e`（ZIPに入れた元ファイルとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -30,7 +30,7 @@ async function renderHome() {
 
     const count = document.querySelector("[data-project-count]");
     if (count) count.textContent = String(projects.length).padStart(2, "0") + ".";
-    const featured = normalizeProjects(projects).filter(project => project.featured).slice(0, 4);
+    const featured = normalizeProjects(projects).filter(project => project.featured);
     if (!featured.length) {
       list.replaceChildren(node('p', {className: 'muted-text', text: 'Projects will appear here when they are added to data/projects.json.'}));
       return;

@@ -5,7 +5,7 @@
 > **出力:** 自動テストの成否。
 > **設計意図:** DOMなしで高速にテストできる。
 
-> **SHA-256:** `a10ad9a839fcdd9a1d1f7079da7f370d7c21fa570fde486c1f6811319e79adad`（現行ソースとの整合性確認用）
+> **SHA-256:** `ace74979a1306985755efb09fc15fbd30aab8a55f73298f32ca4952b51c9a4a1`（現行ソースとの整合性確認用）
 
 ## 1. 実装ソース全文（省略なし）
 
@@ -20,7 +20,7 @@ const path = fileURLToPath(new URL('../data/projects.json', import.meta.url));
 const data = JSON.parse(readFileSync(path, 'utf8'));
 
 test('JSON is an array of valid projects', () => {
-  assert.equal(data.length, 4);
+  assert.equal(data.length, 5);
   for (const project of data) assert.equal(isValidProject(project), true);
 });
 test('each slug and ID is unique', () => {
@@ -67,9 +67,18 @@ test('valid date formats safely', () => {
 });
 
 test('featured projects link to verified GitHub source repositories', () => {
-  assert.deepEqual(new Set(data.map(p => p.slug)), new Set(['ml-algorithms', 'chatbot', 'word-vector-game', 'rondomer']));
+  assert.deepEqual(new Set(data.map(p => p.slug)), new Set(['ml-algorithms', 'chatbot', 'word-vector-game', 'rondomer', 'framecheck']));
   assert.ok(data.every(p => p.featured && p.source.startsWith('https://github.com/Wooden243/')));
   assert.ok(data.every(p => !p.demo));
+});
+
+test('FrameCheck distinguishes public reference and learning evidence', () => {
+  const project = getProjectBySlug(data, 'framecheck');
+  assert.equal(project.category, 'Systems Programming');
+  assert.ok(project.content.includes('参考CLI'));
+  assert.ok(project.content.includes('原本は未収録'));
+  assert.ok(projectMatches(project, 'GCC', 'Systems Programming'));
+  assert.ok(project.resources.some(item => item.url.endsWith('/VERIFICATION.md')));
 });
 
 test('case studies publish structured metrics, workflows, and verifiable links', () => {

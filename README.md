@@ -14,6 +14,7 @@
 | ChatBot — Full-Stack Web Application | Next.js・TypeScript・FastAPI・SQLite・OpenAI APIの連携、会話管理、履歴永続化、API/E2Eテスト | [chatbot](https://github.com/Wooden243/chatbot) |
 | 言葉で最大化しろ！ | 300次元の単語ベクトルで遊ぶ日本語ゲーム | [word-vector-game](https://github.com/Wooden243/word-vector-game) |
 | Rondomer | 例文で学び、意味から探せる英単語帳 | [rondomer](https://github.com/Wooden243/rondomer) |
+| FrameCheck | C11・Linuxのバイナリ検査演習、参考CLI（AI再構成）と再現テスト | [実習概要・参考コード](https://github.com/Wooden243/mysite/blob/main/examples/framecheck/README.md) |
 
 各作品の詳細ページには**問題設定→処理構成→実装・検証→結果と制約**に加え、実験条件やシステム構成のハイライト、一次資料・ソースコードへのリンクを掲載しています。誇張を避けるため、シミュレーション結果は特定の実験条件での観察として扱い、AI APIの実通信や公開サービスの運用実績は主張しません。
 
@@ -70,4 +71,4 @@ bash scripts/verify.sh
 
 ## プライバシーと掲載範囲
 
-氏名、個人メールアドレス、架空の職歴、未確認の学位等は掲載していません。プロフィールはGitHubハンドル`Wooden243`を使用します。各プロジェクトのコード・実験記録はそれぞれの元リポジトリで管理しています。
+氏名、個人メールアドレス、架空の職歴、未確認の学位等は掲載していません。プロフィールはGitHubハンドル`Wooden243`を使用します。各プロジェクトのコード・実験記録はそれぞれの元リポジトリで管理しています。FrameCheckの公開参考コード・検証資料は本リポジトリの `examples/framecheck/` に収録し、本人の実習原本とは区別しています。

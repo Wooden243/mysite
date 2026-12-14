@@ -1,6 +1,6 @@
 # 成果物の追加・編集ガイド
 
-公開データの正本は`data/projects.json`です。現在は`ml-algorithms`、`chatbot`、`word-vector-game`、`rondomer`の4件が登録されています。
+公開データの正本は`data/projects.json`です。現在は`ml-algorithms`、`chatbot`、`word-vector-game`、`rondomer`、`framecheck`の5件が登録されています。
 
 ## 作品の追加
 
